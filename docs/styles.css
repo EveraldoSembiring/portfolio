@@ -98,15 +98,15 @@ a:hover { color: var(--muted); }
 }
 .hero-media { position: absolute; inset: 0; z-index: -1; background: #000; }
 .hero-media img { position: absolute; inset: 0 0 0 18%; width: 82%; height: 100%; object-fit: cover; object-position: 30% 40%; }
-.hero-dim { filter: brightness(0.28) saturate(0.7); }
+.hero-dim { filter: brightness(0.16) saturate(0.55) blur(3px); }
 .hero-lit {
   --x: 62%; --y: 38%; --r: 260px;
   /* the candle's reach: a light mask, not a decorative gradient */
   -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0,0,0,0.85) 35%, transparent 100%); /* taste-skill-ignore */
           mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 0%, rgba(0,0,0,0.85) 35%, transparent 100%); /* taste-skill-ignore */
-  filter: brightness(1.05) contrast(1.05);
+  filter: brightness(1.12) contrast(1.08);
 }
-.hero-title { grid-row: 1 / 4; grid-column: 1; margin: 0; display: grid; grid-template-rows: auto 1fr auto; font-weight: 400; }
+.hero-title { grid-row: 1 / 4; grid-column: 1; margin: 0; display: grid; grid-template-columns: max-content 1fr; grid-template-rows: auto 1fr auto; font-weight: 400; }
 .hero-title .line {
   display: block;
   font-size: var(--step-display);
@@ -116,11 +116,12 @@ a:hover { color: var(--muted); }
   padding-bottom: 0.06em;
 }
 .hero-title .line > span { display: inline-block; }
-.line-1 { grid-row: 1; margin-top: 96px; }
-.line-2 { grid-row: 3; margin-left: var(--line); margin-bottom: 24px; }
+/* pull the big "E" left by its side bearing so it lines up optically with the copy below */
+.line-1 { grid-row: 1; grid-column: 1; margin-top: 96px; margin-left: -0.07em; }
+.line-2 { grid-row: 1; grid-column: 2; margin-top: 96px; margin-left: 0.22em; }
 .hero-copy {
   grid-row: 2; grid-column: 1; align-self: center; position: relative;
-  margin-left: var(--line); max-width: 44ch;
+  max-width: 44ch;
   display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
 }
 .hero-lead { font-size: max(18px, var(--step-body)); line-height: 1.5; }
@@ -327,11 +328,17 @@ a:hover { color: var(--muted); }
   .bar.is-solid .bar-name { display: block; }
   .hero-title .line { font-size: 19vw; }
   .line-1 { margin-top: 88px; }
-  .line-2 { margin-left: 0; justify-self: end; margin-bottom: 20px; }
-  .hero-copy { margin-left: 0; align-self: start; margin-top: calc(88px + 19vw + 40px); }
+  .hero-title { grid-template-columns: 1fr; }
+  .line-2 { grid-row: 2; grid-column: 1; margin: 0; align-self: start; }
+  .hero-copy { margin-left: 0; align-self: start; margin-top: calc(88px + 2 * 0.91 * 19vw + 32px); }
   .hero-lead { font-size: 18px; }
-  .hero-caption { position: static; grid-row: 3; grid-column: 1; align-self: end; text-align: left; margin-bottom: 120px; max-width: 26ch; }
-  .hero-media img { inset: 0; width: 100%; object-position: 66% 40%; }
+  .hero-caption { position: absolute; left: var(--margin); right: var(--margin); top: calc(58svh + 14px); text-align: left; max-width: 34ch; }
+  /* the picture becomes a band below the intro, so the note never sits behind the text */
+  .hero { background: #000; }
+  .hero-media { top: 58svh; touch-action: none; }
+  .hero-media img { inset: 0; width: 100%; object-position: 58% 50%; }
+  /* a finger on the picture moves the light instead of scrolling */
+  .hero-title, .hero-caption { pointer-events: none; }
   .strip-images { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .strip-images img { height: auto; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .strip-images img:nth-child(n+5) { display: none; }
